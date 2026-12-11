@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Digital Presentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>MY PRESENTATION</h2>
+    <span id="slideCounter">01 / 04</span>
+</header>
+
+<main class="presentation">
+
+    <!-- SLIDE 1: INTRODUCTION -->
+    <section class="slide active">
+        <div class="content">
+            <p class="subtitle">WELCOME</p>
+            <h1>My Digital Presentation</h1>
+            <p>
+                Welcome to my presentation.
+                Here you can introduce your topic,
+                project, company or personal story.
+            </p>
+            <img src="images/photo1.jpg" alt="Introduction photo">
+        </div>
+    </section>
+
+    <!-- SLIDE 2: PHOTO AND TEXT -->
+    <section class="slide">
+        <div class="content">
+            <p class="subtitle">ABOUT THE PROJECT</p>
+            <h1>Our Story</h1>
+            <p>
+                Write your text here. Explain your project,
+                share important information or introduce
+                your ideas.
+            </p>
+            <img src="images/photo2.jpg" alt="Project photo">
+        </div>
+    </section>
+
+    <!-- SLIDE 3: VIDEO -->
+    <section class="slide">
+        <div class="content">
+            <p class="subtitle">VIDEO PRESENTATION</p>
+            <h1>Watch Our Video</h1>
+            <p>
+                Add a video to explain your project
+                or share an important moment.
+            </p>
+
+            <video controls>
+                <source src="videos/video1.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: CONCLUSION -->
+    <section class="slide">
+        <div class="content">
+            <p class="subtitle">THANK YOU</p>
+            <h1>Thank You for Watching!</h1>
+            <p>
+                Thank you for visiting my presentation.
+                Feel free to contact me for more information.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<!-- NAVIGATION -->
+<footer class="navigation">
+    <button id="prevBtn" onclick="changeSlide(-1)">
+        ← Previous
+    </button>
+
+    <button id="nextBtn" onclick="changeSlide(1)">
+        Next →
+    </button>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
