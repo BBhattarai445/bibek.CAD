@@ -54,5 +54,34 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
+// OPEN CV POPUP
+
+function openCV() {
+
+    const popup = document.getElementById("cvPopup");
+    const viewer = document.getElementById("cvViewer");
+
+    viewer.src = "documents/my-cv.pdf";
+
+    popup.style.display = "block";
+
+    document.body.style.overflow = "hidden";
+}
+
+// CLOSE CV POPUP
+
+function closeCV() {
+
+    const popup = document.getElementById("cvPopup");
+    const viewer = document.getElementById("cvViewer");
+
+    popup.style.display = "none";
+
+    viewer.src = "";
+
+    document.body.style.overflow = "auto";
+}
+
+
 // Start presentation
 showSlide(0);
