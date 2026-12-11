@@ -30,17 +30,61 @@
         </div>
     </section>
 
-    <!-- SLIDE 1: INTRODUCTION -->
-    <section class="slide active">
-        <div class="content">
-            <p class="subtitle">WELCOME</p>
-            <h1>My CV</h1>
-            <p>
-            Here is my 1-page CV describing my work experience and skills. 
-            </p>
-            <img src="Screenshot 2026-12-11 141938.png" alt="Introduction photo">
+
+<!-- SLIDE 2: MY CV -->
+
+<section class="slide">
+
+    <div class="content">
+
+        <p class="subtitle">PERSONAL PROFILE</p>
+
+        <h1>My Curriculum Vitae</h1>
+
+        <p>
+            Learn more about my education,
+            professional experience, skills
+            and qualifications.
+        </p>
+
+        <div class="cv-container">
+
+            <div class="cv-icon">📄</div>
+
+            <h2>My CV</h2>
+
+            <p>View my complete professional CV in PDF format.</p>
+
+            <button onclick="openCV()" class="cv-button">
+                View My CV
+            </button>
+
         </div>
-    </section>
+
+    </div>
+
+</section>
+
+<!-- CV POPUP -->
+
+<div id="cvPopup" class="cv-popup">
+
+    <div class="cv-popup-content">
+
+        <button class="cv-close" onclick="closeCV()">
+            &times;
+        </button>
+
+        <iframe
+            id="cvViewer"
+            src=""
+            title="My Curriculum Vitae">
+        </iframe>
+
+    </div>
+
+</div>
+
 
     
 <!-- ABOUT ME SLIDE -->
