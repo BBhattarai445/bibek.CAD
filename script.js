@@ -61,7 +61,7 @@ function openCV() {
     const popup = document.getElementById("cvPopup");
     const viewer = document.getElementById("cvViewer");
 
-    viewer.src = "CV_Bibek (3).pdf";
+    viewer.src = "Short_CV.pdf";
 
     popup.style.display = "block";
 
