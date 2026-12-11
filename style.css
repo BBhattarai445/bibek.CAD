@@ -1,0 +1,145 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #344054;
+}
+
+.navbar h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+#slideCounter {
+    color: #aab8ca;
+}
+
+.presentation {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.slide {
+    display: none;
+    min-height: 480px;
+    animation: fadeIn 0.5s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+.content {
+    text-align: center;
+}
+
+.subtitle {
+    color: #60a5fa;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 25px;
+}
+
+.content p:not(.subtitle) {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #cbd5e1;
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+.content img,
+.content video {
+    width: 100%;
+    max-width: 750px;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px auto;
+    display: block;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 20px;
+    }
+
+    .navbar h2 {
+        font-size: 15px;
+    }
+
+    .presentation {
+        margin: 20px auto;
+    }
+
+    .slide {
+        min-height: 400px;
+    }
+
+    .content p:not(.subtitle) {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+}
