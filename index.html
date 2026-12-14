@@ -212,6 +212,7 @@ vending machines due to its multipurpose functionality. To achieve this stable l
 </main>
 
     
+
 <!-- NAVIGATION -->
 <footer class="navigation">
     <button id="prevBtn" onclick="changeSlide(-1)">
@@ -223,12 +224,11 @@ vending machines due to its multipurpose functionality. To achieve this stable l
     </button>
 </footer>
 
-<script src="script.js"></script>
-
 <!-- IMAGE LIGHTBOX -->
 <div class="image-lightbox" id="imageLightbox">
 
-    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <button class="lightbox-close"
+            onclick="closeLightbox()">×</button>
 
     <div class="zoom-controls">
         <button onclick="zoomImage(1.2)">+</button>
@@ -240,6 +240,8 @@ vending machines due to its multipurpose functionality. To achieve this stable l
 
 </div>
 
+<!-- LOAD JAVASCRIPT LAST -->
+<script src="script.js"></script>
 
 </body>
 </html>
