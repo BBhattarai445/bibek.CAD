@@ -273,11 +273,13 @@ button:disabled {
 
 
 /* PRESENTATION IMAGES */
-.presentation {
-    max-width: 1200px;
+.presentation .content img {
+    display: block;
     width: 100%;
-    margin: 50px auto;
-    padding: 20px;
+    max-width: 1000px;
+    height: 550px;
+    object-fit: contain;
+    margin: 25px auto;
 }
 /* =====================================
    FULL SCREEN IMAGE LIGHTBOX
