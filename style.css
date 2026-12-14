@@ -274,14 +274,12 @@ button:disabled {
 
 /* PRESENTATION IMAGES */
 .presentation .content img {
-    display: block;
-    width: 100%;
-    max-width: 700px;
-    height: 400px;
-    object-fit: contain;
-    margin: 25px auto;
-    border-radius: 15px;
-    cursor: zoom-in;
+    display: block !important;
+    width: 90% !important;
+    max-width: 850px !important;
+    height: 480px !important;
+    object-fit: contain !important;
+    margin: 25px auto !important;
 }
 /* =====================================
    FULL SCREEN IMAGE LIGHTBOX
