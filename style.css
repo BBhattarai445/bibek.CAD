@@ -348,3 +348,6 @@ button:disabled {
         max-height: 80vh !important;
     }
 }
+.presentation {
+    background: red !important;
+}
