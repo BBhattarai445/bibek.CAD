@@ -85,3 +85,61 @@ function closeCV() {
 
 // Start presentation
 showSlide(0);
+
+let currentZoom = 1;
+
+const lightbox = document.getElementById("imageLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+// Make all presentation images clickable
+document.querySelectorAll(".content img").forEach(img => {
+
+    img.style.cursor = "zoom-in";
+
+    img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        currentZoom = 1;
+        lightboxImage.style.transform = "scale(1)";
+        lightbox.classList.add("active");
+    });
+
+});
+
+// Zoom in and out
+function zoomImage(factor) {
+    currentZoom = Math.min(5, Math.max(0.5, currentZoom * factor));
+    lightboxImage.style.transform = `scale(${currentZoom})`;
+}
+
+// Reset zoom
+function resetZoom() {
+    currentZoom = 1;
+    lightboxImage.style.transform = "scale(1)";
+}
+
+// Close image
+function closeLightbox() {
+    lightbox.classList.remove("active");
+    lightboxImage.src = "";
+}
+
+// Close when clicking outside the image
+lightbox.addEventListener("click", function(e) {
+    if (e.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+// Zoom using mouse wheel
+lightbox.addEventListener("wheel", function(e) {
+    e.preventDefault();
+    zoomImage(e.deltaY < 0 ? 1.1 : 0.9);
+}, { passive: false });
+
+// Close using Escape key
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeLightbox();
+    }
+});
+
