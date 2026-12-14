@@ -276,8 +276,8 @@ button:disabled {
 .presentation .content img {
     display: block;
     width: 100%;
-    max-width: 1000px;
-    height: 550px;
+    max-width: 8000px;
+    height: 4500px;
     object-fit: contain;
     margin: 25px auto;
 }
