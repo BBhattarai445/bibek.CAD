@@ -271,13 +271,13 @@ button:disabled {
     background: #991b1b;
 }
 
+
 .presentation .content img {
     display: block;
-    width: auto;
-    height: auto;
-    max-width:600px;
-    max-height: 400px;
-    object-fit: contain;
+    width: 350px !important;
+    height: 220px !important;
+    max-width: 90% !important;
+    object-fit: contain !important;
     margin: 20px auto;
     border-radius: 15px;
     cursor: zoom-in;
