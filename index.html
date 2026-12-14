@@ -225,5 +225,21 @@ vending machines due to its multipurpose functionality. To achieve this stable l
 
 <script src="script.js"></script>
 
+<!-- IMAGE LIGHTBOX -->
+<div class="image-lightbox" id="imageLightbox">
+
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+
+    <div class="zoom-controls">
+        <button onclick="zoomImage(1.2)">+</button>
+        <button onclick="zoomImage(0.8)">−</button>
+        <button onclick="resetZoom()">⟲</button>
+    </div>
+
+    <img id="lightboxImage" src="" alt="Enlarged image">
+
+</div>
+
+
 </body>
 </html>
