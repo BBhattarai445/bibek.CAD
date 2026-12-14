@@ -83,71 +83,87 @@ function closeCV() {
 }
 
 
-// Start presentation
-showSlide(0);
+
+// =================================
+// IMAGE LIGHTBOX WITH ZOOM
+// =================================
 
 let currentZoom = 1;
 
 const lightbox = document.getElementById("imageLightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 
-// Make all presentation images clickable
+// Make all slide images clickable
 document.querySelectorAll(".content img").forEach(img => {
 
     img.style.cursor = "zoom-in";
 
-    img.addEventListener("click", () => {
-        lightboxImage.src = img.src;
+    img.addEventListener("click", function () {
+
+        lightboxImage.src = this.currentSrc || this.src;
+
         currentZoom = 1;
         lightboxImage.style.transform = "scale(1)";
+
         lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
     });
 
 });
 
 // Zoom in and out
-function zoomImage(factor) {
-    currentZoom = Math.min(5, Math.max(0.5, currentZoom * factor));
-    lightboxImage.style.transform = `scale(${currentZoom})`;
-}
+window.zoomImage = function(factor) {
+
+    currentZoom = Math.min(5, Math.max(0.5,
+        currentZoom * factor
+    ));
+
+    lightboxImage.style.transform =
+        `scale(${currentZoom})`;
+};
 
 // Reset zoom
-function resetZoom() {
+window.resetZoom = function() {
+
     currentZoom = 1;
+
     lightboxImage.style.transform = "scale(1)";
-}
+};
 
 // Close image
-function closeLightbox() {
-    lightbox.classList.remove("active");
-    lightboxImage.src = "";
-}
+window.closeLightbox = function() {
 
-// Close when clicking outside the image
+    lightbox.classList.remove("active");
+
+    lightboxImage.src = "";
+
+    document.body.style.overflow = "";
+};
+
+// Click outside image to close
 lightbox.addEventListener("click", function(e) {
+
     if (e.target === lightbox) {
         closeLightbox();
     }
+
 });
 
-// Zoom using mouse wheel
+// Mouse wheel zoom
 lightbox.addEventListener("wheel", function(e) {
+
     e.preventDefault();
+
     zoomImage(e.deltaY < 0 ? 1.1 : 0.9);
+
 }, { passive: false });
 
-// Close using Escape key
+// Escape key to close
 document.addEventListener("keydown", function(e) {
+
     if (e.key === "Escape") {
         closeLightbox();
     }
+
 });
-img.addEventListener("click", () => {
-    lightboxImage.src = img.currentSrc || img.src;
-
-    currentZoom = 1;
-    lightboxImage.style.transform = "scale(1)";
-
-    lightbox.classList.add("active");
-});
-
