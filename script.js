@@ -142,4 +142,12 @@ document.addEventListener("keydown", function(e) {
         closeLightbox();
     }
 });
+img.addEventListener("click", () => {
+    lightboxImage.src = img.currentSrc || img.src;
+
+    currentZoom = 1;
+    lightboxImage.style.transform = "scale(1)";
+
+    lightbox.classList.add("active");
+});
 
