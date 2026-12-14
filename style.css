@@ -272,85 +272,72 @@ button:disabled {
 }
 /* AUTOMATIC IMAGE RESIZING */
 
-.content img {
-    display: block;
-    max-width: 100%;
-    max-height: 400px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    margin: 20px auto;
-    border-radius: 15px;
-}
 
-/* IMAGE LIGHTBOX */
+/* FIXED FULL-SCREEN IMAGE VIEWER */
 
-.image-lightbox {
+#imageLightbox {
     display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: rgba(0, 0, 0, 0.95);
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 999999 !important;
+    background: rgba(0, 0, 0, 0.96);
     justify-content: center;
     align-items: center;
     padding: 60px 20px;
+    overflow: hidden;
 }
 
-.image-lightbox.active {
-    display: flex;
+#imageLightbox.active {
+    display: flex !important;
 }
 
-.image-lightbox img {
-    max-width: 90%;
-    max-height: 85vh;
-    width: auto;
-    height: auto;
+/* Enlarged image */
+#lightboxImage {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: 90vw !important;
+    max-height: 85vh !important;
     object-fit: contain;
-    transition: transform 0.2s ease;
-    cursor: grab;
+    margin: auto;
+    border-radius: 8px;
+    transform-origin: center center;
 }
 
-.image-lightbox img:active {
-    cursor: grabbing;
-}
-
-.zoom-controls {
+/* Zoom buttons */
+#imageLightbox .zoom-controls {
     position: absolute;
     top: 20px;
-    right: 75px;
+    right: 80px;
     display: flex;
     gap: 10px;
-    z-index: 10001;
+    z-index: 1000000;
 }
 
-.zoom-controls button,
-.lightbox-close {
-    background: #2563eb;
-    color: white;
-    border: none;
+#imageLightbox button {
+    width: auto;
+    height: auto;
+    padding: 10px 18px;
+    font-size: 22px;
     border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 20px;
     cursor: pointer;
 }
 
-.lightbox-close {
+#imageLightbox .lightbox-close {
     position: absolute;
     top: 20px;
     right: 20px;
     background: #dc2626;
     font-size: 28px;
-    padding: 5px 15px;
-}
-
-.zoom-controls button:hover {
-    background: #1d4ed8;
+    z-index: 1000001;
 }
 
 @media (max-width: 600px) {
-    .image-lightbox img {
-        max-width: 100%;
-        max-height: 80vh;
+    #lightboxImage {
+        max-width: 95vw !important;
+        max-height: 80vh !important;
     }
 }
-
