@@ -272,9 +272,10 @@ button:disabled {
 }
 /* AUTOMATIC IMAGE RESIZING */
 
+/* =====================================
+   NORMAL PRESENTATION IMAGES
+===================================== */
 
-/* FIXED FULL-SCREEN IMAGE VIEWER */
-/* NORMAL PRESENTATION IMAGES */
 .content img {
     display: block;
     max-width: 100%;
@@ -286,26 +287,31 @@ button:disabled {
     border-radius: 15px;
     cursor: zoom-in;
 }
+
+/* =====================================
+   FULL SCREEN IMAGE LIGHTBOX
+===================================== */
+
 #imageLightbox {
     display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    z-index: 999999 !important;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999;
     background: rgba(0, 0, 0, 0.96);
     justify-content: center;
     align-items: center;
-    padding: 60px 20px;
     overflow: hidden;
+    padding: 60px 20px;
 }
 
 #imageLightbox.active {
-    display: flex !important;
+    display: flex;
 }
 
-/* Enlarged image */
+/* ENLARGED IMAGE */
+
 #lightboxImage {
     display: block;
     width: auto !important;
@@ -315,10 +321,12 @@ button:disabled {
     object-fit: contain;
     margin: auto;
     border-radius: 8px;
+    cursor: grab;
     transform-origin: center center;
 }
 
-/* Zoom buttons */
+/* ZOOM CONTROLS */
+
 #imageLightbox .zoom-controls {
     position: absolute;
     top: 20px;
@@ -337,6 +345,8 @@ button:disabled {
     cursor: pointer;
 }
 
+/* CLOSE BUTTON */
+
 #imageLightbox .lightbox-close {
     position: absolute;
     top: 20px;
@@ -346,66 +356,15 @@ button:disabled {
     z-index: 1000001;
 }
 
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 600px) {
+    .content img {
+        max-height: 200px;
+    }
+
     #lightboxImage {
         max-width: 95vw !important;
         max-height: 80vh !important;
     }
 }
-
-/* IMAGE LIGHTBOX - FINAL FIX */
-
-#imageLightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 999999;
-    background: rgba(0, 0, 0, 0.96);
-    justify-content: center;
-    align-items: center;
-    overflow: auto;
-}
-
-#imageLightbox.active {
-    display: flex !important;
-}
-
-#lightboxImage {
-    display: block;
-    width: auto !important;
-    height: auto !important;
-    max-width: 90vw !important;
-    max-height: 85vh !important;
-    object-fit: contain;
-    margin: auto;
-    cursor: grab;
-}
-
-#imageLightbox .zoom-controls {
-    position: fixed;
-    top: 20px;
-    right: 80px;
-    z-index: 1000000;
-    display: flex;
-    gap: 10px;
-}
-
-#imageLightbox .lightbox-close {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1000001;
-    background: #dc2626;
-    font-size: 28px;
-    padding: 8px 16px;
-}
-
-@media (max-width: 600px) {
-    #lightboxImage {
-        max-width: 95vw !important;
-        max-height: 80vh !important;
-    }
-}
-
