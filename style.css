@@ -282,3 +282,75 @@ button:disabled {
     margin: 20px auto;
     border-radius: 15px;
 }
+
+/* IMAGE LIGHTBOX */
+
+.image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.image-lightbox.active {
+    display: flex;
+}
+
+.image-lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+    cursor: grab;
+}
+
+.image-lightbox img:active {
+    cursor: grabbing;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 20px;
+    right: 75px;
+    display: flex;
+    gap: 10px;
+    z-index: 10001;
+}
+
+.zoom-controls button,
+.lightbox-close {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #dc2626;
+    font-size: 28px;
+    padding: 5px 15px;
+}
+
+.zoom-controls button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    .image-lightbox img {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+}
+
