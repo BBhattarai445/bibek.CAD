@@ -271,23 +271,19 @@ button:disabled {
     background: #991b1b;
 }
 /* AUTOMATIC IMAGE RESIZING */
+/* ORIGINAL IMAGE SIZE ON PRESENTATION SLIDES */
 
-/* =====================================
-   NORMAL PRESENTATION IMAGES
-===================================== */
-
-.content img {
+.presentation .content img {
     display: block;
-    max-width: 100%;
-    max-height: 250px;
-    width: auto;
-    height: auto;
+    width: auto !important;
+    height: auto !important;
+    max-width: 450px !important;
+    max-height: 220px !important;
     object-fit: contain;
     margin: 20px auto;
     border-radius: 15px;
     cursor: zoom-in;
 }
-
 /* =====================================
    FULL SCREEN IMAGE LIGHTBOX
 ===================================== */
