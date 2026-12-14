@@ -275,8 +275,8 @@ button:disabled {
     display: block;
     width: auto;
     height: auto;
-    max-width: 350px;
-    max-height: 200px;
+    max-width:600px;
+    max-height: 400px;
     object-fit: contain;
     margin: 20px auto;
     border-radius: 15px;
