@@ -349,3 +349,14 @@ button:disabled {
     }
 }
 
+/* VIDEO - Keep its original proportions */
+.presentation .content video {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 480px;
+    object-fit: contain !important;
+    margin: 20px auto;
+}
+
