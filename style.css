@@ -359,4 +359,14 @@ button:disabled {
     object-fit: contain !important;
     margin: 20px auto;
 }
+/* VIDEO DISPLAY */
+.presentation .content video.presentation-video {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    margin: 20px auto;
+}
 
